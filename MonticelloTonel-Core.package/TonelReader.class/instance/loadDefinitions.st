@@ -5,7 +5,7 @@ loadDefinitions
 
 	newDefinitions := ((((self packageDirectory entries 
 		select: [ :file | self canBeLoaded: file ]) 
-		collect: [ :file | self parseTonelFile: file onError: [ nil ] ]) flattened)
+		collect: [ :file | self parseTonelFile: file onError: [ :error | self skipFile: file error: error ] ]) flattened)
 		reject: [ :file | file isNil "discard errored" ])
 		sort: [ :a :b | (definitionOrders at: a class) < (definitionOrders at: b class) ].
 

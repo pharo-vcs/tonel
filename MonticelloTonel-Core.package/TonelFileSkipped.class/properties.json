@@ -1,0 +1,14 @@
+{
+	"commentStamp" : "",
+	"super" : "Notification",
+	"category" : "MonticelloTonel-Core-Errors",
+	"classinstvars" : [ ],
+	"pools" : [ ],
+	"classvars" : [ ],
+	"instvars" : [
+		"file",
+		"error"
+	],
+	"name" : "TonelFileSkipped",
+	"type" : "normal"
+}
