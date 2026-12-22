@@ -5,5 +5,6 @@ newTypeDefinitionFrom: anArray
 	typeClass := self definitionForType: anArray fourth.
 	typeClass = MCClassDefinition ifTrue: [ ^ self newClassDefinitionFrom: anArray ].
 	typeClass = MCTraitDefinition ifTrue: [ ^ self newTraitDefinitionFrom: anArray ].
+	typeClass = MCExtensionDefinition ifTrue: [ ^ self newScopedExtensionDefinitionFrom: anArray ].
 	"is extension, no type"
 	^ nil

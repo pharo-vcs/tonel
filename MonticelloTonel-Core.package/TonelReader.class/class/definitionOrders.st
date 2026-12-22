@@ -5,4 +5,5 @@ definitionOrders
 		MCOrganizationDefinition. 	0.
 		MCMethodDefinition. 			1.
 		MCClassDefinition. 			2.
-		MCTraitDefinition. 			2}
+		MCTraitDefinition. 			2.
+		MCExtensionDefinition. 		2}

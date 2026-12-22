@@ -2,6 +2,7 @@ private - factory
 definitionForType: aString
 	aString = TonelWriter classLabel ifTrue: [ ^ MCClassDefinition ].
 	aString = TonelWriter traitLabel ifTrue: [ ^ MCTraitDefinition ].
+	aString = TonelWriter scopedExtensionLabel ifTrue: [ ^ MCExtensionDefinition ].
 	aString = TonelWriter extensionLabel ifTrue: [ ^ nil ].
 
 	TonelParseError signal: 'Unknown type declaration.'
