@@ -17,4 +17,8 @@ testExtractSelectorWithComments
 		assert: (parser extractSelector: 'some: arg1 "comment"
 keyword: arg2 "comment"
 selector: arg3')
-		equals: #some:keyword:selector:
+		equals: #some:keyword:selector:.
+
+	"Older writers could put the first words of the body after the last argument"
+	self assert: (parser extractSelector: 'some: arg1"comment"| x') equals: #some:.
+	self assert: (parser extractSelector: 'some: arg1"comment"x:=1') equals: #some:

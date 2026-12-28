@@ -1,21 +1,13 @@
 private
-removeComments: original
-	| newStream readStream inComment |
+removeComments: aString
+	"I replace each comment by a space, because it can be all that separates two words."
 
-	newStream := original copy writeStream.
-	readStream := original readStream.
+	| inComment |
 	inComment := false.
-
-	[ readStream atEnd ] whileFalse: [ | ch |
-
-		ch := readStream next.
-
-		(ch = $") ifTrue:[
-			inComment := inComment not.
-			ch := readStream next.
-		].
-
-		(inComment or:[ ch isNil]) ifFalse: [ newStream nextPut: ch	 ]
-	].
-
-	^ newStream contents
+	^ String streamContents: [ :result |
+		  aString do: [ :char |
+			  char = $"
+				  ifTrue: [
+					  inComment := inComment not.
+					  result space ]
+				  ifFalse: [ inComment ifFalse: [ result nextPut: char ] ] ] ]
