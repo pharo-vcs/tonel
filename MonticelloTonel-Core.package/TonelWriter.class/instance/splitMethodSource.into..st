@@ -1,6 +1,6 @@
 private
 splitMethodSource: aMethodDefinition into: aBlock
-	| keywords source declaration |
+	| keywords source declaration start char |
 
 	keywords := aMethodDefinition selector keywords.
 	source := aMethodDefinition source readStream.
@@ -8,7 +8,8 @@ splitMethodSource: aMethodDefinition into: aBlock
 	(source peek isSeparator) ifTrue: [ self skipSeparators: source ].
 	"Skip comments"
 	(source peek = $") ifTrue: [ self skipComment: source ].
-	"Parse declaration"
+	start := source position + 1.
+	"Parse declaration, without its comments: they may contain a keyword of the selector"
 	declaration := String new writeStream.
 	[ (self selectorIsComplete: keywords in: declaration originalContents) not
 		or: [ ':+-/\*~<>=@,%|&?!' includes: declaration contents trimRight last ] ]
@@ -19,8 +20,11 @@ splitMethodSource: aMethodDefinition into: aBlock
 		[ source atEnd not and: [ source peek isSeparator ] ]
 			whileTrue: [ declaration nextPut: source next ].
 		"take next word until we find a separator or a dot"
-		[ source atEnd not and: [ source peek ~= $. and: [ source peek isSeparator not ] ] ]
-			whileTrue: [ declaration nextPut: source next ] ].
+		[ source atEnd not and: [ (char := source peek) ~= $. and: [ char isSeparator not ] ] ]
+			whileTrue: [
+				char = $"
+					ifTrue: [ self skipComment: source ]
+					ifFalse: [ declaration nextPut: source next ] ] ].
 	aBlock
-		value: (declaration contents trimLeft withLineEndings: self newLine)
+		value: ((aMethodDefinition source copyFrom: start to: source position) trimLeft withLineEndings: self newLine)
 		value: (source upToEnd withLineEndings: self newLine)
