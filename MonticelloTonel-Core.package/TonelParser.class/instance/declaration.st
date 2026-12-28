@@ -5,6 +5,7 @@ declaration
 
 	| first position result |
 	first := result := self untilExcluding: '['.
+	first ifEmpty: [ TonelParseError signal: 'Can''t parse method declaration' ].
 	position := stream position.
 	[ (result occurrencesOf: $") odd and: [ stream skip: 1. stream atEnd not ] ] whileTrue: [
 		result := result , '[' , (self untilExcluding: '[') ].

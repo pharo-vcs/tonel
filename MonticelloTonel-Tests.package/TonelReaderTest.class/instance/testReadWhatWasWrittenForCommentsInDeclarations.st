@@ -22,7 +22,14 @@ testReadWhatWasWrittenForCommentsInDeclarations
 	^ a').
 		           (#foo:bar: -> 'foo: a "a ""quoted"" [ bar: c"
 	"and [ another" bar: "" b
-	^ [ :x | x ]') }.
+	^ [ :x | x ]').
+		           "the body can touch the last comment, or the last argument"
+		           (#foo -> 'foo"["^ 1').
+		           (#+ -> '+ a"c"| x | ^ x').
+		           (#foo: -> 'foo: a"c"[ a ] value').
+		           (#foo: -> 'foo: a"c"<foo> ^ a').
+		           (#foo: -> 'foo: "c" a[a] value').
+		           (#foo:bar: -> 'foo: a bar: b"["| x | ^ x') }.
 
 	self withTonelWriterClassesDo: [ :writerClass |
 		| written methods |
